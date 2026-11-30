@@ -2067,6 +2067,7 @@
     .focus-preview-media[hidden] { display: none; }
     .focus-preview-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 74%, rgba(255,253,248,.24)); pointer-events: none; }
     .focus-preview-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .4s ease; }
+    .focus-preview-card img[src$="/S__194150406.jpg"] { object-fit: contain; }
     .focus-preview-card:hover img { transform: scale(1.025); }
     .focus-preview-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 5vw, 58px); }
     .focus-preview-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin-bottom: 15px; color: var(--ink-soft); font-size: .78rem; font-weight: 800; }
@@ -2225,6 +2226,21 @@
             <a class="btn" href="https://www.facebook.com/profile.php?id=61596642600439" target="_blank" rel="noopener">關注 FB 粉專看更多 <span aria-hidden="true">↗</span></a>
             <a class="btn btn-light" href="https://www.facebook.com/permalink.php?story_fbid=pfbid022Dmj71oYLP77dzkMj9fAjonE4Z6kVxKR14Nv8zpU8Uc1CKEWXnhtuPvENyoNYc1dl&amp;id=61596642600439" target="_blank" rel="noopener">查看這篇貼文 <span aria-hidden="true">↗</span></a>
           </article>
+          <article class="admissions-post" data-published="2026-11-30" data-summary="鼎綸保險經紀人執行長郭玉薇帶來企業實作專題，練習用 AI 彙整待辦、核對缺件、確認分工與追蹤回覆期限。">
+            <h3>【用 AI 做好團隊協作｜金融職涯，從實作開始】</h3>
+            <p>客戶來問進度，前線知道他的需求，後勤知道缺少的資料。怎麼交接，才能給客戶最清楚的回覆？</p>
+            <p>本次邀請鼎綸保險經紀人執行長郭玉薇擔任企業導師。帶來「智慧流程優化與自動化實作」企業專題，訓練學員用 AI把紀錄彙整成待辦清單，並由前線與後勤共同核對缺件、確認分工、追蹤回覆期限。</p>
+            <ul>
+              <li>想接棒家裡的保險事業？ 清楚交接客戶需求與服務承諾，延續多年建立的客戶信任。</li>
+              <li>想往金控行政與營運發展？ 從文件核對與案件追蹤找出漏件、重工的原因，改善流程、提升效率。</li>
+            </ul>
+            <p>AI 時代，學會操作工具，更能輕鬆應對多項資訊與複雜的分工流程。</p>
+            <p>📣 116 年度國立臺南大學青年 AI 實戰養成班<br>｜服務業 AI 創新應用實戰人才培育班｜×鼎綸保險經紀人</p>
+            <p>👇 完整課綱、報名資格與方式請見第一則留言。</p>
+            <img class="admissions-post-comic" src="assets/S__194150406.jpg" width="1122" height="1402" alt="四格漫畫：前線記下需求、AI 整理待辦、後勤核對與追蹤、前線回覆客戶" loading="lazy">
+            <a class="btn" href="https://www.facebook.com/profile.php?id=61596642600439" target="_blank" rel="noopener">關注 FB 粉專看更多 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-light" href="https://www.facebook.com/permalink.php?story_fbid=pfbid0QzfquD97v6wTLobn3n95Yv4zRu7ZrqoFv176NUE9p4rmHQXxyRPe4ouKnEfiiUH6l&amp;id=61596642600439" target="_blank" rel="noopener">查看這篇貼文 <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
         <div class="focus-resources" id="focus-resources" role="tabpanel" aria-labelledby="focus-resources-tab" tabindex="0" hidden>
           <article class="focus-resource-card" aria-labelledby="resource-104-title">
@@ -2339,7 +2355,10 @@
       button.setAttribute('aria-haspopup', 'dialog');
       if (document.documentElement.classList.contains('focus-embed')) return;
       post.addEventListener('click', event => {
-        if (event.target.closest('a') || window.getSelection()?.toString()) return;
+        if (event.target.closest('a')) return;
+        const selection = window.getSelection();
+        const selectingThisPost = selection?.toString() && post.contains(selection.anchorNode);
+        if (selectingThisPost && !event.target.closest('h3, .admissions-post-open')) return;
         showAdmissionsPost(index);
         admissionsReader.showModal();
       });
