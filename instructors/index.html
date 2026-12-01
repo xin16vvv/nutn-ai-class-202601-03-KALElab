@@ -38,7 +38,7 @@
     @media print{body{background:white;color:black}.site-header,.hero,.section-divider,.section-head .collection-state,.closing,.site-footer,.card-expand,.viewer{display:none!important}.wrap{width:100%}.collection{padding:0}.card-grid{grid-template-columns:repeat(3,1fr);gap:16px}.mentor-card{break-inside:avoid}.card-face.front{position:relative}.flip-inner{transform:none!important}.card-face.back{display:none}.card-topline,.card-name{color:black}.section-head h2{color:black}}
     body { background: radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(130deg, #29464a, #10313d 55%, #102a36); }
     main > .section-divider, .collection > .closing { display: none; }
-    .enterprise-banner { position: relative; padding: 54px 0 46px; text-align: center; background: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(110deg, #52333e, #754747 60%, #af725d); }
+    .enterprise-banner { position: relative; display: grid; place-items: center; min-height: 275px; padding: 38px 0; text-align: center; background: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(110deg, #52333e, #754747 60%, #af725d); }
     .enterprise-banner h1 {
       margin: 0; color: #ffe2d0;
       font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
@@ -53,7 +53,12 @@
       .enterprise-banner h1 { font-size: clamp(2.2rem, 12vw, 3.2rem); }
       .enterprise-banner h1 + p { margin-top: 12px; font-size: .9rem; }
     }
-    .enterprise-banner .eyebrow, .collection .state-light { color: #ffd18a; }
+    .enterprise-banner .eyebrow {
+      display: block; margin: 0 auto 14px; color: #ffd18a;
+      font-size: .88rem; letter-spacing: .16em; font-weight: 800;
+    }
+    .enterprise-banner .eyebrow::before { content: none; }
+    .collection .state-light { color: #ffd18a; }
     .enterprise-return { display: block; width: fit-content; margin: -28px 0 16px; color: #fff1e8; font-weight: 700; }
     .mentor-intro { margin: 0; padding-top: clamp(28px, 5vw, 56px); color: var(--muted); line-height: 1.8; }
     .collection, .enterprise-projects { padding-block: clamp(28px, 5vw, 56px); }
@@ -70,7 +75,7 @@
     .mentor-bio summary, .mentor-bio a { color: #ffd18a; cursor: pointer; }
     .mentor-bio-panel { padding-top: 8px; }
     .mentor-card.mystery { border-style: dashed; }
-    .enterprise-nav { position: sticky; top: 0; z-index: 10; background: linear-gradient(105deg,#f3e2d4,#f7f2e8 58%); color: #17333c; border-bottom: 1px solid #17333c22; }
+    .enterprise-nav { position: sticky; top: 0; z-index: 10; background: linear-gradient(105deg,#f3e2d4,#f7f2e8 58%); color: #17333c; }
     .enterprise-nav .nav { width: calc(100% - 44px); max-width: 1380px; min-height: 72px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .enterprise-nav .institution-brand { display: flex; align-items: center; gap: 12px; }
     .enterprise-nav .institution-brand img { display: block; max-height: 38px; object-fit: contain; }
@@ -92,6 +97,20 @@
       .enterprise-nav .nav-links.open { display: grid; }
       .enterprise-nav .nav-links a { padding: 8px 0; }
       .enterprise-nav .nav-backdrop.open { display: block; position: fixed; inset: 65px 0 0; background: #0006; }
+    }
+    @media (min-width: 921px) {
+      .enterprise-nav { padding: 13px 0; }
+      .enterprise-nav .nav { min-height: 40px; gap: clamp(16px, 1.8vw, 24px); }
+      .enterprise-nav .institution-link { flex: 0 0 auto; }
+      .enterprise-nav .institution-brand { gap: clamp(8px, 1vw, 12px); }
+      .enterprise-nav .aoc-logo { width: clamp(116px, 12.9vw, 152px); }
+      .enterprise-nav .nutn-logo { width: clamp(108px, 11.9vw, 140px); }
+      .enterprise-nav .nav-links { gap: clamp(9px, 1.45vw, 18px); }
+      .enterprise-nav .nav-links a { font-size: 14px; line-height: 1.5; }
+      .enterprise-nav .nav-links .nav-cta { min-height: 40px; padding: 8px 15px; font-size: 14px; }
+    }
+    @media (max-width: 620px) {
+      .enterprise-banner { min-height: 205px; padding: 28px 0; }
     }
     @media print { .enterprise-nav { display: none; } }
     .embed-mentor-copy, .embed-mentor-draw { display: none; }
@@ -297,9 +316,9 @@
   <main>
     <section class="enterprise-banner" aria-labelledby="enterprise-title">
       <div class="wrap">
-        <a class="enterprise-return" href="https://phpweb4.nutn.edu.tw/ilt/wordpress/?page_id=4596#home">← 回到課程首頁</a>
         <p class="eyebrow">ENTERPRISE</p>
         <h1 id="enterprise-title">企業實作</h1>
+        <p>企業導師、實務需求與專題方向。</p>
       </div>
     </section>
     <div class="wrap"><p class="section-lead mentor-intro">學員將在教師與企業導師指導下，針對企業實際需求，進行需求分析、方案規劃、原型製作與成果發表。<br>企業導師、專題與合作單位名單陸續更新中。</p></div>
