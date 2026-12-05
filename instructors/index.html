@@ -275,8 +275,8 @@
   <template id="instructor-cards" data-back="instructor-cards/previews/back.webp">
     <img src="instructor-cards/1.林詠慈.png">
     <img src="instructor-cards/2.賀嘉生.png">
-    <img src="instructor-cards/3.廖肇弘(待揭曉).png">
-    <img src="instructor-cards/4.陳宗興(待揭曉).png">
+    <img src="instructor-cards/3.廖肇弘.png">
+    <img src="instructor-cards/4.陳宗興.png">
     <img src="instructor-cards/5.王一書(待揭曉).png">
     <img src="instructor-cards/6.許景貞(待揭曉).png">
     <img src="instructor-cards/7.兵維道(待揭曉).png">
@@ -435,6 +435,16 @@
         specialty: '專長｜AI 跨域應用、大數據分析',
         credential: '160 篇國際論文、9 項專利、30 多個品牌與機構的實務經驗',
         takeaway: '從顧客與營運數據找出關鍵線索，學習如何用 AI 預測市場需求、分析顧客行為，並支援營運決策。'
+      },
+      '廖肇弘': {
+        specialty: '專長｜數位人才培育、企業轉型、AI 流程優化',
+        credential: '深耕數位人才培育與企業轉型逾 29 年，培訓遍及 400 多家企業與機構',
+        takeaway: '盤點資料與服務流程，找出適合用 AI 輔助的重複作業，安排人機分工，並用處理時間與錯誤率驗證成效。'
+      },
+      '陳宗興': {
+        specialty: '專長｜程式開發、系統整合、AI Agent 應用',
+        credential: '30 年以上產業與教學經驗，曾輔導台積電、聯華電子與台灣大哥大',
+        takeaway: '從工作需求出發，學習如何串接 AI Agent 與既有工具及系統，探索 AI 在日常作業與服務流程中的應用。'
       }
     };
     const total = cards.length;
@@ -528,7 +538,7 @@
       });
       $('carousel-toolbar').hidden=revealed.length<2;
       $('carousel-total').textContent='已公開 '+revealed.length+' 位師資';
-      showFeatured(Math.max(0, revealed.findIndex(card => card.name === '賀嘉生')));
+      showFeatured(revealed.length - 1);
       const stage=$('mentor-card-stage');
       const card=$('featured-card');
       stage.classList.add('has-card');
@@ -545,7 +555,7 @@
         next.disabled=revealed.length<2;
         $('embed-draw-status').hidden=!next.disabled;
         next.addEventListener('click',()=>{
-          if(stage.classList.contains('is-revealing'))return;
+          window.clearTimeout(revealTimer);
           selectFeatured(featuredIndex+1);
           animateDraw();
         });
