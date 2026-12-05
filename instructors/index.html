@@ -500,17 +500,17 @@
       $('carousel-motion').textContent=carouselPaused?'已暫停 · 可手動切換講師':reading?'閱讀中，暫停輪播 · 點選圖卡放大':'每6秒自動輪播 · 點選圖卡放大';
       if(canPlay)carouselTimer=window.setTimeout(()=>{showFeatured(featuredIndex+1);syncCarousel();},carouselInterval);
     }
-    function showFeatured(index,announce=false){
+    function showFeatured(index,announce=false,preparedImage){
       if(!revealed.length)return;
       featuredIndex=(index+revealed.length)%revealed.length;
       const featured=revealed[featuredIndex];
       const trigger=$('featured-card');
       // 每次使用獨立圖片節點，避免舊圖片載入失敗影響新圖卡。
-      const fresh=makeImage(embedded ? featured.src : featured.preview,featured.name+'講師圖卡',featured.src,true);
+      const fresh=preparedImage || makeImage(embedded ? featured.src : featured.preview,featured.name+'講師圖卡',featured.src,true);
       fresh.id='featured-image';fresh.fetchPriority='high';
       trigger.classList.remove('is-changing');
       trigger.replaceChildren(fresh);
-      requestAnimationFrame(()=>trigger.classList.add('is-changing'));
+      if(!embedded)requestAnimationFrame(()=>trigger.classList.add('is-changing'));
       trigger.disabled=false;
       trigger.setAttribute('aria-label','放大查看'+featured.name+'講師圖卡');
       $('featured-index').textContent=numeral(featured.id);
@@ -554,13 +554,36 @@
         $('embed-mentor-draw').hidden=false;
         next.disabled=revealed.length<2;
         $('embed-draw-status').hidden=!next.disabled;
-        next.addEventListener('click',()=>{
-          window.clearTimeout(revealTimer);
-          selectFeatured(featuredIndex+1);
-          animateDraw();
+        let drawInProgress=false;
+        next.addEventListener('click',async()=>{
+          if(drawInProgress)return;
+          drawInProgress=true;
+          const nextIndex=(featuredIndex+1)%revealed.length;
+          const featured=revealed[nextIndex];
+          try {
+            const image=makeImage(featured.preview,featured.name+'導師卡牌',featured.src,true);
+            try {
+              await image.decode();
+            } catch {
+              image.src=url(featured.src);
+              await image.decode();
+            }
+            showFeatured(nextIndex,true,image);
+            syncCarousel();
+            if(!reduceMotion && card.animate) {
+              card.animate([
+                {transform:'perspective(900px) rotateY(-32deg) scale(.98)',opacity:.72},
+                {transform:'perspective(900px) rotateY(0deg) scale(1)',opacity:1}
+              ],{duration:360,easing:'cubic-bezier(.2,.65,.25,1)'});
+            }
+          } catch {
+            $('carousel-announcement').textContent='卡牌暫時無法載入，請再試一次。';
+          } finally {
+            drawInProgress=false;
+          }
         });
       }
-      if(!reduceMotion && 'IntersectionObserver' in window){
+      if(!embedded && !reduceMotion && 'IntersectionObserver' in window){
         stage.classList.add('awaiting-reveal');
         const observer=new IntersectionObserver(([entry])=>{
           if(!entry.isIntersecting){
