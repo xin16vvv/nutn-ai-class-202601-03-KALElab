@@ -2264,7 +2264,7 @@
             <p>AI 不是要取代服務中的溫度，而是先協助處理「規則固定、不斷重複」的工作，把時間留給真正需要溝通、判斷與現場應變的事情。</p>
             <p>不妨從一件每天都在重複處理的工作開始，想想看：它是否有機會做得更省力？✨</p>
             <p>#服務業日常 #AI應用 #工作效率 #流程優化 #職場實用技巧</p>
-            <img class="admissions-post-comic" src="assets/LINE_NOTE_261205_1.jpg" width="1254" height="1254" alt="服務業四格漫畫：AI 協助訂單整理、資料核對、客服與報表" loading="lazy">
+            <img class="admissions-post-comic" src="assets/LINE_NOTE_261205_1.jpg" data-fallback-src="../assets/LINE_NOTE_261205_1.jpg" width="1254" height="1254" alt="服務業四格漫畫：AI 協助訂單整理、資料核對、客服與報表" loading="lazy">
             <a class="btn" href="https://www.facebook.com/profile.php?id=61596642600439" target="_blank" rel="noopener">追蹤 FB 粉專看更多 <span aria-hidden="true">↗</span></a>
             <a class="btn btn-light" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02yY9hVLoYNgbxZo3oW18WwojwropTgBfpSDXsmNVFKm4M85vZ7ipZwFTRSEKpUHLcl&amp;id=61596642600439" target="_blank" rel="noopener">查看這篇貼文 <span aria-hidden="true">↗</span></a>
           </article>
@@ -2348,6 +2348,21 @@
         focusTabs[next].focus();
       });
     });
+
+    function useComicFallback(image) {
+      const fallback = image.dataset.fallbackSrc;
+      if (!fallback || image.getAttribute('src') === fallback) return false;
+      image.src = fallback;
+      return true;
+    }
+
+    document.addEventListener('error', event => {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement)) return;
+      if (useComicFallback(image)) return;
+      const media = image.closest('.focus-preview-media');
+      if (media) media.hidden = true;
+    }, true);
 
     const admissionsReader = document.querySelector('.admissions-reader');
     const postsByLink = [...document.querySelectorAll('.admissions-post-grid > .admissions-post')];
@@ -2486,7 +2501,7 @@
           try {
             await comic.decode();
           } catch {
-            slides[index].querySelector('.focus-preview-media').hidden = true;
+            // The image error handler tries the fallback before hiding the media.
           }
         }
         if (version !== requestVersion) return;
