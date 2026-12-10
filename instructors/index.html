@@ -278,10 +278,10 @@
     <img src="instructor-cards/3.廖肇弘.png">
     <img src="instructor-cards/4.陳宗興.png">
     <img src="instructor-cards/5.王一書.png">
-    <img src="instructor-cards/6.許景貞(待揭曉).png">
-    <img src="instructor-cards/7.兵維道(待揭曉).png">
-    <img src="instructor-cards/8.林芳如(待揭曉).png">
-    <img src="instructor-cards/9.謝季舫(待揭曉).png">
+    <img src="instructor-cards/6.許景貞.png">
+    <img src="instructor-cards/7.兵維道.png">
+    <img src="instructor-cards/8.林芳如.png">
+    <img src="instructor-cards/9.謝季舫.png">
     <img src="instructor-cards/10.郭玉薇(待揭曉).png">
   </template>
   <!-- =========================== 公開設定結束 =========================== -->
@@ -426,6 +426,26 @@
     const revealed = cards.filter(c => !c.pending);
     const embedded = document.documentElement.classList.contains('instructors-embed');
     const mentorHighlights = {
+      '林芳如': {
+        specialty: '專長｜循環時尚、舊材再生、品牌永續行銷',
+        credential: '臺南企業文化藝術基金會執行長，所推動的舊材再生專案獲台灣循環經濟獎跨界創新組金獎',
+        takeaway: '從衣服的生命旅程出發，練習用 AI 規劃舊衣循環提案，並設計品牌永續行銷與教育推廣內容。'
+      },
+      '謝季舫': {
+        specialty: '專長｜旅宿營運、旅客體驗、跨部門協作',
+        credential: '福爾摩沙遊艇酒店執行長，率隊領取第 24 屆金擘獎民間團隊獎優等',
+        takeaway: '練習用 AI 整理團體接待與交接清單，並依來客紀錄輔助規劃尖峰時段的人力調度。'
+      },
+      "許景貞": {
+        specialty: '專長｜企業人資、職涯規劃、履歷與面試輔導',
+        credential: '前華泰電子 ESG 與人資處長，具逾 21 年企業實務與 8 年職涯服務經驗',
+        takeaway: '從企業選才角度盤點自己的工作經驗，練習把成果寫進履歷，並用具體案例回答面試問題。'
+      },
+      "兵維道": {
+        specialty: '專長｜企業數位轉型、系統導入、服務流程優化',
+        credential: '富雅居實業行政管理處處長，曾推動 ERP、倉儲管理與人資系統導入',
+        takeaway: '從家居製造與服務現場出發，練習找出流程卡點，探索如何用 AI 辨識建材品質、改善服務流程。'
+      },
       '王一書': {
         specialty: '專長｜AI 應用入門、圖解教學',
         credential: '用圖解講清楚技術觀念，搭配工作案例帶操作',
