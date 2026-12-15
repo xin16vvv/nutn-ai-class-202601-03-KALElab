@@ -282,7 +282,7 @@
     <img src="instructor-cards/7.兵維道.png">
     <img src="instructor-cards/8.林芳如.png">
     <img src="instructor-cards/9.謝季舫.png">
-    <img src="instructor-cards/10.郭玉薇(待揭曉).png">
+    <img src="instructor-cards/10.郭玉薇.png">
   </template>
   <!-- =========================== 公開設定結束 =========================== -->
 
@@ -426,6 +426,11 @@
     const revealed = cards.filter(c => !c.pending);
     const embedded = document.documentElement.classList.contains('instructors-embed');
     const mentorHighlights = {
+      '郭玉薇': {
+        specialty: '專長｜保險經紀、客戶服務、團隊營運管理',
+        credential: '鼎綸保險經紀人執行長暨共同創辦人，具客戶服務與團隊管理實務經驗',
+        takeaway: '在「智慧流程優化與自動化實作」專題中，練習用 AI 將客戶需求整理成待辦清單，再由團隊核對資料、確認分工並追蹤回覆。'
+      },
       '林芳如': {
         specialty: '專長｜循環時尚、舊材再生、品牌永續行銷',
         credential: '臺南企業文化藝術基金會執行長，所推動的舊材再生專案獲台灣循環經濟獎跨界創新組金獎',
